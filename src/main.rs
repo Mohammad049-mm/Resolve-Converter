@@ -1,3 +1,5 @@
+use arabic_reshaper::arabic_reshape;
+use unicode_bidi::BidiInfo;
 use eframe::egui;
 use std::io::{BufRead, BufReader};
 use std::path::PathBuf;
@@ -24,6 +26,10 @@ fn main() -> eframe::Result<()> {
 }
 
 fn setup_custom_style(ctx: &egui::Context) {
+    let mut fonts = egui::FontDefinitions::default();
+    fonts.font_data.insert("arabic".to_owned(), egui::FontData::from_static(include_bytes!("../NotoSansArabic-Regular.ttf")).into());
+    fonts.families.entry(egui::FontFamily::Proportional).or_default().push("arabic".to_owned());
+    ctx.set_fonts(fonts);
     let mut style = (*ctx.style()).clone();
     style.text_styles.insert(egui::TextStyle::Heading, egui::FontId::new(22.0, egui::FontFamily::Proportional));
     style.text_styles.insert(egui::TextStyle::Body, egui::FontId::new(15.0, egui::FontFamily::Proportional));
@@ -42,6 +48,17 @@ fn setup_custom_style(ctx: &egui::Context) {
     style.visuals.widgets.noninteractive.corner_radius = egui::CornerRadius::same(8);
     ctx.set_style(style);
 }
+
+fn format_arabic(text: &str) -> String {
+    let reshaped = arabic_reshape(text);
+    let bidi_info = BidiInfo::new(&reshaped, None);
+    if let Some(para) = bidi_info.paragraphs.first() {
+        bidi_info.reorder_line(para, para.range.clone()).into_owned()
+    } else {
+        reshaped
+    }
+}
+
 
 #[derive(PartialEq, Clone, Copy)]
 enum QualityPreset { Ultra, Optimal, Kompakt, Klein }
@@ -113,7 +130,7 @@ impl eframe::App for ResolveApp {
                     ui.add(egui::ProgressBar::new(current_progress).fill(egui::Color32::from_rgb(118, 185, 0)).show_percentage().animate(processing));
                     ui.add_space(6.0);
                 }
-                let current_status = self.status.lock().unwrap().clone();
+                let current_status = format_arabic(&self.status.lock().unwrap());
                 ui.horizontal(|ui| {
                     if processing { ui.spinner(); }
                     ui.label(egui::RichText::new(current_status).color(egui::Color32::from_rgb(220, 225, 230)));
@@ -152,7 +169,7 @@ impl eframe::App for ResolveApp {
                         ui.add_space(8.0);
                         egui::ScrollArea::vertical().max_height(85.0).show(ui, |ui| {
                             for path in &self.selected_files {
-                                if let Some(name) = path.file_name() { ui.label(format!("• {}", name.to_string_lossy())); }
+                                if let Some(name) = path.file_name() { ui.label(format!("• {}", format_arabic(&name.to_string_lossy()))); }
                             }
                         });
                     }

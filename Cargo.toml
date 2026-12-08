@@ -6,8 +6,10 @@ license = "MIT"
 description = "Nvidia Video Converter für DaVinci Resolve"
 
 [dependencies]
+arabic_reshaper = "0.4.2"
 eframe = "0.31"
 rfd = "0.15"
+unicode-bidi = "0.3.18"
 
 [package.metadata.generate-rpm]
 assets = [
