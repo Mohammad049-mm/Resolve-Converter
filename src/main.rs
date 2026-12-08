@@ -10,8 +10,7 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([640.0, 540.0])
             .with_min_inner_size([560.0, 480.0])
-            .with_app_id("resolve-converter")
-            .with_icon(eframe::icon_data::from_png_bytes(include_bytes!("../icon.png")).unwrap()),
+            .with_app_id("resolve-converter"),
         ..Default::default()
     };
     eframe::run_native(
@@ -36,7 +35,7 @@ fn setup_custom_style(ctx: &egui::Context) {
 
     let accent = egui::Color32::from_rgb(118, 185, 0);
     style.visuals.selection.bg_fill = accent;
-    style.visuals.selection.stroke = egui::Stroke::new(1.5, egui::Color32::WHITE);
+    style.visuals.selection.stroke = egui::Stroke::new(1.5_f32, egui::Color32::WHITE);
     style.visuals.widgets.inactive.corner_radius = egui::CornerRadius::same(8);
     style.visuals.widgets.hovered.corner_radius = egui::CornerRadius::same(8);
     style.visuals.widgets.active.corner_radius = egui::CornerRadius::same(8);
@@ -233,8 +232,8 @@ impl ResolveApp {
                 let (_output, mut args) = if mode == "prep" {
                     let out = target_dir.join(format!("{}_resolve.mov", stem));
                     let cmd_args = vec![
-                        "-y".to_string(), "-hwaccel".to_string(), "cuda".to_string(), "-i".to_string(), input.to_string_lossy().to_string(),
-                        "-c:v".to_string(), "dnxhd".to_string(), "-profile:v".to_string(), "dnxhr_sq".to_string(), "-pix_fmt".to_string(), "yuv422p".to_string(),
+                        "-y".to_string(), "-hwaccel".to_string(), "auto".to_string(), "-i".to_string(), input.to_string_lossy().to_string(),
+                        "-c:v".to_string(), "dnxhd".to_string(), "-profile:v".to_string(), "dnxhr_sq".to_string(), "-vf".to_string(), "format=yuv422p".to_string(),
                         "-c:a".to_string(), "pcm_s16le".to_string(), out.to_string_lossy().to_string(),
                     ];
                     (out, cmd_args)
@@ -242,7 +241,7 @@ impl ResolveApp {
                     let out = target_dir.join(format!("{}_komprimiert.mp4", stem));
                     let encoder = if use_av1 { "av1_nvenc" } else { "hevc_nvenc" };
                     let cmd_args = vec![
-                        "-y".to_string(), "-hwaccel".to_string(), "cuda".to_string(), "-i".to_string(), input.to_string_lossy().to_string(),
+                        "-y".to_string(), "-hwaccel".to_string(), "auto".to_string(), "-i".to_string(), input.to_string_lossy().to_string(),
                         "-c:v".to_string(), encoder.to_string(), "-preset".to_string(), "p6".to_string(), "-cq".to_string(), cq.to_string(),
                         "-c:a".to_string(), "aac".to_string(), "-b:a".to_string(), "192k".to_string(), out.to_string_lossy().to_string(),
                     ];
