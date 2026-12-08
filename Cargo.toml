@@ -12,7 +12,8 @@ rfd = "0.15"
 [package.metadata.generate-rpm]
 assets = [
     { source = "target/release/resolve-converter", dest = "/usr/bin/resolve-converter", mode = "755" },
-    { source = "icon.svg", dest = "/usr/share/pixmaps/resolve-converter.svg", mode = "644" },
+    { source = "icon.svg", dest = "/usr/share/icons/hicolor/scalable/apps/resolve-converter.svg", mode = "644" },
+    { source = "icon.png", dest = "/usr/share/icons/hicolor/256x256/apps/resolve-converter.png", mode = "644" },
     { source = "resolve-converter.desktop", dest = "/usr/share/applications/resolve-converter.desktop", mode = "644" },
 ]
 
