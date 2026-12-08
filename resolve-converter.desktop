@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Resolve Converter
+Comment=Nvidia Video Converter für DaVinci Resolve
+Exec=/usr/bin/resolve-converter
+Icon=resolve-converter
+StartupWMClass=resolve-converter
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;

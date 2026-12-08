@@ -2,7 +2,19 @@
 name = "resolve-converter"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
+description = "Nvidia Video Converter für DaVinci Resolve"
 
 [dependencies]
 eframe = "0.31"
 rfd = "0.15"
+
+[package.metadata.generate-rpm]
+assets = [
+    { source = "target/release/resolve-converter", dest = "/usr/bin/resolve-converter", mode = "755" },
+    { source = "icon.svg", dest = "/usr/share/pixmaps/resolve-converter.svg", mode = "644" },
+    { source = "resolve-converter.desktop", dest = "/usr/share/applications/resolve-converter.desktop", mode = "644" },
+]
+
+[package.metadata.generate-rpm.requires]
+ffmpeg = "*"

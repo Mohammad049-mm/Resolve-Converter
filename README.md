@@ -12,19 +12,17 @@ Da die kostenlose Version von DaVinci Resolve unter Linux kein H.264/H.265 oder 
 * **2. Fertige Videos komprimieren:** Komprimiert den großen Resolve-Export blitzschnell über die Nvidia-GPU (**AV1** oder **H.265 / HEVC** via NVENC) wieder auf eine kompakte Größe herunter.
 * **Stapelverarbeitung (Batch):** Beliebig viele Videos gleichzeitig per Datei-Dialog oder **Drag & Drop** verarbeiten.
 * **Qualitäts-Presets:** Einfache Auswahl über eine Dropdown-Liste (*Ultra CQ 18*, *Optimal CQ 23*, *Kompakt CQ 28*, *Klein CQ 33*).
-* **Live-Fortschrittsbalken:** Exakte Prozentanzeige in Echtzeit über alle ausgewählten Dateien hinweg.
+* **Live-Fortschrittsbalken:** Exakte Prozentanzeige in Echtzeit über alle ausgewählten Dateien hinweg in einer fixierten Statusleiste am unteren Fensterrand.
 * **Freie Zielordner-Wahl:** Optionaler Ausgabeordner wählbar (Standard: Quellordner).
 
 ---
 
-## 📦 Was ist im AppImage enthalten?
+## 📋 Systemvoraussetzungen
 
-* **Enthalten:** Die komplette Anwendung inklusive aller benötigten GUI- und Systembibliotheken (keine Rust-, Cargo- oder GTK-Installation nötig).
-* **Vom System des Nutzers benötigt:** Ein installierter **Nvidia-Treiber** sowie **FFmpeg & FFprobe** mit NVENC-Support (diese müssen direkt vom Betriebssystem kommen, damit die Grafikkarte sauber angesprochen wird).
+Damit die Hardware-Beschleunigung genutzt werden kann, müssen auf dem Linux-System folgende Komponenten eingerichtet sein:
 
----
-
-## 📋 Systemvoraussetzungen einrichten
+1. **Nvidia-Grafikkarte** mit proprietären Treibern und CUDA-Support (`nvidia-smi` muss verfügbar sein).
+2. **FFmpeg & FFprobe** mit aktiviertem Nvidia-Support (`nvenc`, `nvdec`, `cuda`).
 
 ### Fedora (via RPM Fusion)
 ```bash
@@ -40,27 +38,49 @@ sudo apt update && sudo apt install ffmpeg
 
 ---
 
-## 🚀 Nutzung (AppImage)
+## 🚀 Installation
 
-Lade einfach das fertige **AppImage** aus den [Releases](../../releases) herunter und mache es ausführbar:
+Lade das passende Paket aus den [GitHub Releases](../../releases) herunter:
+
+### Option 1: Fedora-Installer (`.rpm` – Empfohlen für Fedora)
+Einfach die `.rpm`-Datei im Dateimanager doppelklicken (installiert über GNOME Software inklusive Startmenü-Icon) oder im Terminal installieren:
+
+```bash
+sudo dnf install ./resolve-converter-*.x86_64.rpm
+```
+
+### Option 2: AppImage (Alle Linux-Distributionen)
+Keine Installation nötig – ausführbar machen und starten:
 
 ```bash
 chmod +x Resolve_Converter-x86_64.AppImage
 ./Resolve_Converter-x86_64.AppImage
 ```
-
-*(Alternativ im Dateimanager unter Eigenschaften -> Berechtigungen „Als Programm ausführen“ aktivieren und doppelklicken).*
+*(Tipp: Für die Menü- und Dock-Integration unter GNOME/Wayland empfiehlt sich das kostenlose Tool **Gear Lever**).*
 
 ---
 
-## 🛠️ Selbst kompilieren
+## 🛠️ Selbst kompilieren & Pakete bauen
 
-Falls du das Projekt selbst aus dem Quellcode bauen möchtest:
+Repository klonen und im Projektordner ausführen:
 
 ```bash
 git clone https://github.com
 cd resolve-converter
 cargo run --release
+```
+
+### Eigenes `.rpm`-Paket bauen (Fedora)
+```bash
+cargo install cargo-generate-rpm
+cargo build --release
+cargo generate-rpm
+# Ergebnis liegt unter: target/generate-rpm/resolve-converter-*.x86_64.rpm
+```
+
+### Eigenes AppImage bauen
+```bash
+./build-appimage.sh
 ```
 
 ---
