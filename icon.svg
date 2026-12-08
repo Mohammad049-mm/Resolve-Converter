@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <clipPath id="squircle">
+      <rect x="16" y="16" width="224" height="224" rx="48" ry="48"/>
+    </clipPath>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4e4e4e"/>
+      <stop offset="100%" stop-color="#353535"/>
+    </linearGradient>
+    <linearGradient id="topGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a3a3a"/>
+      <stop offset="100%" stop-color="#222222"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="52" ry="52" fill="#e5e5e5" stroke="#cccccc" stroke-width="2"/>
+  <g clip-path="url(#squircle)">
+    <rect x="16" y="16" width="224" height="224" fill="url(#bodyGrad)"/>
+    <rect x="16" y="16" width="224" height="68" fill="url(#topGrad)"/>
+    <polygon points="56,16 86,16 112,50 82,50" fill="#f2f2f2"/>
+    <polygon points="116,16 146,16 172,50 142,50" fill="#f2f2f2"/>
+    <polygon points="176,16 206,16 232,50 202,50" fill="#f2f2f2"/>
+    <polygon points="82,50 112,50 86,84 56,84" fill="#dcdcdc"/>
+    <polygon points="142,50 172,50 146,84 116,84" fill="#dcdcdc"/>
+    <polygon points="202,50 232,50 206,84 176,84" fill="#dcdcdc"/>
+    <path d="M16,16 L54,16 L84,50 L54,84 L16,84 Z" fill="#2c2c2c"/>
+    <circle cx="38" cy="50" r="10" fill="#f5f5f5" stroke="#1a1a1a" stroke-width="2"/>
+    <rect x="16" y="84" width="224" height="8" fill="#1e1e1e" opacity="0.45"/>
+    <line x1="42" y1="138" x2="214" y2="138" stroke="#666666" stroke-width="3"/>
+    <line x1="42" y1="168" x2="214" y2="168" stroke="#666666" stroke-width="3"/>
+    <line x1="42" y1="198" x2="140" y2="198" stroke="#666666" stroke-width="3"/>
+    <line x1="128" y1="112" x2="128" y2="138" stroke="#666666" stroke-width="3"/>
+    <g stroke="#f5f5f5" stroke-width="5" stroke-linecap="round">
+      <line x1="66" y1="112" x2="64" y2="132"/>
+      <line x1="76" y1="112" x2="74" y2="132"/>
+      <line x1="86" y1="112" x2="84" y2="132"/>
+      <line x1="96" y1="112" x2="94" y2="132"/>
+      <line x1="56" y1="126" x2="104" y2="116"/>
+    </g>
+    <path d="M98,158 Q103,146 106,158 T115,152 Q120,162 128,154 M142,158 L148,148 L153,158 L160,150 L166,158 Q174,150 180,158"
+          fill="none" stroke="#f5f5f5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

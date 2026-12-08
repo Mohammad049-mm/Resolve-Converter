@@ -9,7 +9,9 @@ fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([640.0, 540.0])
-            .with_min_inner_size([560.0, 480.0]),
+            .with_min_inner_size([560.0, 480.0])
+            .with_app_id("resolve-converter")
+            .with_icon(eframe::icon_data::from_png_bytes(include_bytes!("../icon.png")).unwrap()),
         ..Default::default()
     };
     eframe::run_native(
