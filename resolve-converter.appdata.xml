@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>resolve-converter</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Resolve Converter</name>
+  <summary>Nvidia Video Converter for DaVinci Resolve</summary>
+  <description>
+    <p>Resolve Converter converts videos with Nvidia hardware acceleration into formats supported by DaVinci Resolve on Linux.</p>
+  </description>
+  <launchable type="desktop-id">resolve-converter.desktop</launchable>
+  <provides>
+    <binary>resolve-converter</binary>
+  </provides>
+</component>
