@@ -1,25 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <rect x="8" y="8" width="240" height="240" rx="52" fill="#3a3a3a"/>
-  <path d="M 60,8 L 196,8 Q 248,8 248,60 L 248,84 L 8,84 L 8,60 Q 8,8 60,8 Z" fill="#242424"/>
-  <polygon points="54,8 86,8 114,46 82,46" fill="#f2f2f2"/>
-  <polygon points="118,8 150,8 178,46 146,46" fill="#f2f2f2"/>
-  <polygon points="182,8 214,8 242,46 210,46" fill="#76b900"/>
-  <polygon points="82,46 114,46 86,84 54,84" fill="#dcdcdc"/>
-  <polygon points="146,46 178,46 150,84 118,84" fill="#dcdcdc"/>
-  <polygon points="210,46 242,46 214,84 182,84" fill="#5c9100"/>
-  <path d="M 60,8 L 68,8 L 90,46 L 68,84 L 8,84 L 8,60 Q 8,8 60,8 Z" fill="#2c2c2c"/>
-  <circle cx="38" cy="48" r="11" fill="#f5f5f5" stroke="#1a1a1a" stroke-width="2"/>
-  <line x1="36" y1="140" x2="220" y2="140" stroke="#666666" stroke-width="4" stroke-linecap="round"/>
-  <line x1="36" y1="172" x2="220" y2="172" stroke="#666666" stroke-width="4" stroke-linecap="round"/>
-  <line x1="36" y1="204" x2="144" y2="204" stroke="#666666" stroke-width="4" stroke-linecap="round"/>
-  <line x1="128" y1="112" x2="128" y2="140" stroke="#666666" stroke-width="4" stroke-linecap="round"/>
-  <g stroke="#f5f5f5" stroke-width="5.5" stroke-linecap="round">
-    <line x1="62" y1="112" x2="60" y2="134"/>
-    <line x1="73" y1="112" x2="71" y2="134"/>
-    <line x1="84" y1="112" x2="82" y2="134"/>
-    <line x1="95" y1="112" x2="93" y2="134"/>
-    <line x1="51" y1="127" x2="104" y2="117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <clipPath id="squircle">
+      <rect x="8" y="8" width="240" height="240" rx="54" ry="54"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <!-- Untere Schiefertafel (Dunkelgrau) -->
+    <rect x="8" y="8" width="240" height="240" fill="#3a3a3a"/>
+
+    <!-- Obere Klappe (Fast Schwarz) -->
+    <rect x="8" y="8" width="240" height="76" fill="#242424"/>
+
+    <!-- Weiße/Hellgraue Winkelstreifen (Chevrons) -->
+    <!-- Streifen 1 -->
+    <polygon points="68,8 86,8 113,46 90,46" fill="#f3f4f6"/>
+    <polygon points="90,46 113,46 86,84 68,84" fill="#d1d5db"/>
+
+    <!-- Streifen 2 -->
+    <polygon points="118,8 151,8 178,46 145,46" fill="#f3f4f6"/>
+    <polygon points="145,46 178,46 151,84 118,84" fill="#d1d5db"/>
+
+    <!-- Grüner Winkelstreifen (Chevron 3) -->
+    <polygon points="182,8 215,8 242,46 209,46" fill="#84cc16"/>
+    <polygon points="209,46 242,46 215,84 182,84" fill="#65a30d"/>
+
+    <!-- Weißer Kreis (Scharnier-Punkt links oben) -->
+    <circle cx="38" cy="48" r="11.5" fill="#f3f4f6" stroke="#111111" stroke-width="2.5"/>
+
+    <!-- Kreidelinien auf der Tafel -->
+    <g stroke="#6b6b6b" stroke-width="4" stroke-linecap="round">
+      <!-- Vertikaler Trennstrich oben -->
+      <line x1="128" y1="112" x2="128" y2="140"/>
+      <!-- Horizontale Linien -->
+      <line x1="35" y1="140" x2="221" y2="140"/>
+      <line x1="35" y1="172" x2="221" y2="172"/>
+      <line x1="35" y1="204" x2="144" y2="204"/>
+    </g>
+
+    <!-- Weiße Kreide-Strichliste (4 senkrechte + 1 schräger Strich) -->
+    <g stroke="#f3f4f6" stroke-width="5.5" stroke-linecap="round">
+      <line x1="62" y1="112" x2="60" y2="134"/>
+      <line x1="73" y1="112" x2="71" y2="134"/>
+      <line x1="84" y1="112" x2="82" y2="134"/>
+      <line x1="95" y1="112" x2="93" y2="134"/>
+      <line x1="51" y1="127" x2="104" y2="117"/>
+    </g>
+
+    <!-- Weiße Kreide-Krakel (Unterschrift / Notizen) -->
+    <g fill="none" stroke="#f3f4f6" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 96 160 C 99 152, 102 152, 104 160 C 106 168, 109 168, 112 159 C 114 152, 117 154, 120 159 C 123 163, 127 161, 130 158"/>
+      <path d="M 145 161 L 151 151 L 158 162 L 165 152 L 172 162 L 178 156 L 185 162"/>
+    </g>
   </g>
-  <path d="M96,162 Q102,149 105,162 T115,155 Q121,166 130,157 M145,162 L151,151 L157,162 L164,153 L171,162 Q179,153 186,162"
-        fill="none" stroke="#f5f5f5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
