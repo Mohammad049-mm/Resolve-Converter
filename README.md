@@ -1,4 +1,5 @@
 # Resolve Converter
+![Resolv Converter Vorschau](screenshot.png)
 
 Ein schlankes, natives Desktop-Tool für Linux (geschrieben in **Rust** mit `egui`), das deinen Video-Workflow für **DaVinci Resolve Free** unter Linux mithilfe von **Nvidia-GPUs (NVDEC/NVENC)** beschleunigt.
 
