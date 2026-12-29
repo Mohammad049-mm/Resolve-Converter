@@ -114,17 +114,6 @@ impl eframe::App for ResolveApp {
                 ui.horizontal(|ui| {
                     ui.heading(egui::RichText::new("Resolve Converter").strong().color(egui::Color32::WHITE));
                     ui.label(egui::RichText::new("NVIDIA GPU").small().strong().color(egui::Color32::from_rgb(118, 185, 0)));
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        let current_locale = rust_i18n::locale().to_string();
-                        if ui.selectable_label(current_locale == "en", "EN").clicked() {
-                            rust_i18n::set_locale("en");
-                            if !processing && self.selected_files.is_empty() { *self.status.lock().unwrap() = t!("ready").to_string(); }
-                        }
-                        if ui.selectable_label(current_locale == "de", "DE").clicked() {
-                            rust_i18n::set_locale("de");
-                            if !processing && self.selected_files.is_empty() { *self.status.lock().unwrap() = t!("ready").to_string(); }
-                        }
-                    });
                 });
                 ui.add_space(12.0);
                 egui::Frame::group(ui.style()).fill(egui::Color32::from_rgb(37, 41, 48)).inner_margin(egui::Margin::same(14)).show(ui, |ui| {
