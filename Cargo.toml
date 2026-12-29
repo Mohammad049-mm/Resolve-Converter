@@ -9,6 +9,8 @@ description = "Nvidia Video Converter für DaVinci Resolve"
 arabic_reshaper = "0.4.2"
 eframe = "0.31"
 rfd = "0.15"
+rust-i18n = "4.2.4"
+sys-locale = "0.3.2"
 unicode-bidi = "0.3.18"
 
 [package.metadata.generate-rpm]
